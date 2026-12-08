@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Personal Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="s-images.png">
+    
+    <script>
+        function updateClock() {
+            var now = new Date();
+            var hours = now.getHours().toString().padStart(2, '0');
+            var minutes = now.getMinutes().toString().padStart(2, '0');
+            var seconds = now.getSeconds().toString().padStart(2, '0');
+            document.getElementById('clock').innerHTML = hours + ":" + minutes + ":" + seconds;
+        }
+        setInterval(updateClock, 1000);
+
+        function welcomeMessage() {
+            alert("Welcome to my IMD318 Individual Project Website!");
+        }
+    </script>
+</head>
+<body onload="updateClock()">
+
+    <header>
+        <h1>My Personal Website</h1>
+        <p>IMD318 Individual Project</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="biodata.html">Biodata</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2>Welcome to My Personal Space</h2>
+        
+        <p>Hello! Welcome to my website. This project was built entirely from scratch using <abbr title="HyperText Markup Language">HTML</abbr> and an external <abbr title="Cascading Style Sheets">CSS</abbr> file, as per the IMD318 course requirements.</p>
+        
+        <p>Current Server Time: <strong id="clock" style="color:#4b0082;"></strong></p>
+        
+        <button onclick="welcomeMessage()">Click for a Welcome Message</button>
+
+        <hr style="margin: 30px 0; border: 1px solid #eee;">
+
+        <h3> <b>Interactive Navigation</b></h3>
+        <p>Click on the different parts of the image below to navigate.</p>
+        
+        <div style="text-align: center;">
+            <img src="skullking.jpg" alt="Navigation Banner" usemap="#navmap" style="max-width:100%; border-radius:8px;">
+            
+            <map name="navmap">
+                <area shape="rect" coords="0,0,400,300" href="biodata.html" alt="Go to Biodata">
+                <area shape="circle" coords="600,150,100" href="https://www.uitm.edu.my" target="_blank" alt="Go to UiTM Website">
+            </map>
+        </div>
+        
+        <p style="text-align:center; font-size:0.9em; color:#777;"><em>(Click the left side of the image to go to my Biodata, or on the right to visit UiTM's website)</em></p>
+
+        <hr style="margin: 30px 0; border: 1px solid #eee;">
+
+        <h3><b>Multimedia Elements</b></h3>
+        <p>Here is my favourite song by System of a Down, Chop Suey!:</p>
+        
+        <audio controls style="width:100%; margin-bottom:20px;">
+            <source src="System Of A Down - Chop Suey! (Lyrics).mp3" type="audio/mpeg">
+        </audio>
+
+        <p>Here is a featured video:</p>
+
+        <video controls style="width:100%; border-radius:8px; margin-bottom:20px;">
+            <source src="télos _ 30 Second Animated Short.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="container" id="contact">
+        <h2>Contact & Statement of Responsibility</h2>
+        <p>This website was designed and coded by me. I am responsible for all the content and media provided here.</p>
+        <ul class="custom-list">
+            <li><strong>Name:</strong> MUHAMMAD SYAFIQ JAZMAN BIN MOHD SOFIE</li>
+            <li><strong>Address:</strong> MALAYSIA</li>
+            <li><strong>Student ID:</strong> 20XXXXXXXXXX</li>
+            <li><strong>Class:</strong> 5A</li>
+            <li><strong>Created on:</strong> November 2026</li>
+        </ul>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 MUHAMMAD SYAFIQ JAZMAN BIN MOHD SOFIE | Universiti Teknologi MARA (UiTM)</p>
+        <p>Best viewed in Google Chrome. <a href="index.html">Back to Top</a></p>
+    </footer>
+
+</body>
+</html>

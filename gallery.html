@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Personal Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="s-images.png">
+    <style>
+        
+        .gallery-item img {
+            cursor: pointer;
+        }
+
+       
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 6px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-caption {
+            color: #fff;
+            margin-top: 12px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 36px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .lightbox-close:hover {
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>My Gallery</h1>
+        <p>Memories and Moments</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="biodata.html">Biodata</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="gallery.html" class="active">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2>Photo Gallery</h2>
+        <p>A collection of photos from my university life and personal adventures.</p>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="pic1.jpeg" alt="University Event">
+                <p>Me with NFCC Chief, Dato' Sri Shamshun Baharin bin Mohd Jamil and other interns.</p>
+            </div>
+            <div class="gallery-item">
+                <img src="pic2.jpeg" alt="Study Group">
+                <p>Me with my family and friend's family.</p>
+            </div>
+            <div class="gallery-item">
+                <img src="pic3.jpeg" alt="Hiking Trip">
+                <p>Reunion with other interns</p>
+            </div>
+            <div class="gallery-item">
+                <img src="pic4.jpeg" alt="Club Activity">
+                <p>Brass Band event at UTM Skudai.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="contact">
+        <h2>Contact & Statement of Responsibility</h2>
+        <p>
+This website was designed and coded by me. I am responsible for all the content and media provided here.
+
+</p>
+        <ul class="custom-list">
+            <li><strong>Name:</strong> MUHAMMAD SYAFIQ JAZMAN BIN MOHD SOFIE</li>
+            <li><strong>Address:</strong> MALAYSIA</li>
+            <li><strong>Student ID:</strong> 20XXXXXXXXXX</li>
+            <li><strong>Class:</strong> 5A</li>
+            <li><strong>Updated on:</strong> November 2026</li>
+        </ul>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 MUHAMMAD SYAFIQ JAZMAN BIN MOHD SOFIE | Universiti Teknologi MARA (UiTM)</p>
+        <p><a href="index.html">Back to Top</a></p>
+    </footer>
+
+   
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Full Size Image">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const closeBtn = document.getElementById('lightbox-close');
+
+    
+        document.querySelectorAll('.gallery-item img').forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                // Grab the caption text from the <p> tag right below the image
+                const captionText = img.nextElementSibling ? img.nextElementSibling.textContent : img.alt;
+                lightboxCaption.textContent = captionText;
+                lightbox.classList.add('active');
+            });
+        });
+
+       
+        closeBtn.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+
+       
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+            }
+        });
+
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                lightbox.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>
